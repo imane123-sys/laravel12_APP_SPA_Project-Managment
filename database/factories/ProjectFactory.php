@@ -16,21 +16,19 @@ class ProjectFactory extends Factory
      */
     public function definition(): array
     {
+        $color = sprintf('#%06X', mt_rand(0, 0xFFFFFF));
+        $svg = '<svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="60" fill="' . $color . '"/></svg>';
+        $image_path = 'data:image/svg+xml;base64,' . base64_encode($svg);
         return [
-            //
             'name' => fake()->sentence(),
             'description' => fake()->realText(),
             'due_date' => fake()->dateTimeBetween('now', '+1 year'),
             'status' => fake()->randomElement(['pending', 'in_progress', 'completed']),
-            'image_path' => fake()->imageUrl(),
+            'image_path' => $image_path,
             'created_by' => 1,
             'updated_by' => 1,
             'created_at' => time(),
             'updated_at' => time(),
-
-
-
-
         ];
     }
 }
